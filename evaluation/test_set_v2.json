@@ -1,0 +1,2234 @@
+{
+  "name": "test-v2",
+  "reference_time": "2024-01-15T10:00:00",
+  "created": "2026-11-24",
+  "status": "draft: references executed on the database; pending team review",
+  "near_duplicate_threshold": 0.92,
+  "items": [
+    {
+      "id": "t001",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many female patients are recorded?",
+      "reference_sql": "SELECT COUNT(*) FROM patients WHERE gender = 'F'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:2",
+        "question": "How many patients are there for each recorded gender?",
+        "cosine": 0.8113
+      }
+    },
+    {
+      "id": "t002",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many patients are insured by PulseSecure?",
+      "reference_sql": "SELECT COUNT(*) FROM patients WHERE insurance_provider = 'PulseSecure'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:20",
+        "question": "Which recorded nonblank insurance providers have fewer than 10 patients?",
+        "cosine": 0.6181
+      }
+    },
+    {
+      "id": "t003",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "List the IDs, first names and last names of patients insured by HealthIndia, ordered by patient ID.",
+      "reference_sql": "SELECT patient_id, first_name, last_name FROM patients WHERE insurance_provider = 'HealthIndia' ORDER BY patient_id",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 6,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:3",
+        "question": "List all patients with their full name and phone number, sorted by last name.",
+        "cosine": 0.7244
+      }
+    },
+    {
+      "id": "t004",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "Which doctors have fewer than 18 years of experience? Show their doctor IDs.",
+      "reference_sql": "SELECT doctor_id FROM doctors WHERE years_experience < 18",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 2,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:37",
+        "question": "Which doctors have between 10 and 20 years of experience, inclusive?",
+        "cosine": 0.8561
+      }
+    },
+    {
+      "id": "t005",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many doctors work at Eastside Clinic?",
+      "reference_sql": "SELECT COUNT(*) FROM doctors WHERE hospital_branch = 'Eastside Clinic'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:186",
+        "question": "For every doctor at Westside Clinic, show the number of distinct patients with appointments and the total appointment count, including zero.",
+        "cosine": 0.6701
+      }
+    },
+    {
+      "id": "t006",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many appointments have the status No-show?",
+      "reference_sql": "SELECT COUNT(*) FROM appointments WHERE status = 'No-show'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:44",
+        "question": "How many appointments were cancelled or marked as no-shows?",
+        "cosine": 0.8087
+      }
+    },
+    {
+      "id": "t007",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "Which appointments start before 9 AM? Show the appointment ID, date and time.",
+      "reference_sql": "SELECT appointment_id, appointment_date, appointment_time FROM appointments WHERE appointment_time < '09:00:00'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 21,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:47",
+        "question": "Which appointments start at 4 PM or later?",
+        "cosine": 0.8223
+      }
+    },
+    {
+      "id": "t008",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many treatments cost less than 700?",
+      "reference_sql": "SELECT COUNT(*) FROM treatments WHERE cost < 700",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:74",
+        "question": "How many treatments cost between 1,000 and 2,000, inclusive?",
+        "cosine": 0.8039
+      }
+    },
+    {
+      "id": "t009",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many bills have an amount above 4,800?",
+      "reference_sql": "SELECT COUNT(*) FROM billing WHERE amount > 4800",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:91",
+        "question": "Which Failed bills have an amount greater than 4,000?",
+        "cosine": 0.8271
+      }
+    },
+    {
+      "id": "t010",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "List the Cash bills that are still Pending, showing bill ID and amount, largest amount first.",
+      "reference_sql": "SELECT bill_id, amount FROM billing WHERE payment_method = 'Cash' AND payment_status = 'Pending' ORDER BY amount DESC, bill_id",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 18,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:96",
+        "question": "Show the largest single bill, using bill ID to break ties.",
+        "cosine": 0.7701
+      }
+    },
+    {
+      "id": "t011",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the average treatment cost, rounded to two decimal places?",
+      "reference_sql": "SELECT ROUND(AVG(cost), 2) FROM treatments",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:80",
+        "question": "Which treatment types have an average cost above 2,700?",
+        "cosine": 0.8014
+      }
+    },
+    {
+      "id": "t012",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "Which patients were born on or after 1 January 2000? Show their patient IDs.",
+      "reference_sql": "SELECT patient_id FROM patients WHERE date_of_birth >= '2000-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 6,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:7",
+        "question": "Which patients were born before 1960?",
+        "cosine": 0.8065
+      }
+    },
+    {
+      "id": "t013",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many male patients registered in 2021?",
+      "reference_sql": "SELECT COUNT(*) FROM patients WHERE gender = 'M' AND registration_date >= '2021-01-01' AND registration_date < '2022-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:2",
+        "question": "How many patients are there for each recorded gender?",
+        "cosine": 0.7114
+      }
+    },
+    {
+      "id": "t014",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "Which Dermatology doctors work at Westside Clinic? Show their doctor IDs.",
+      "reference_sql": "SELECT doctor_id FROM doctors WHERE specialization = 'Dermatology' AND hospital_branch = 'Westside Clinic'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 2,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:186",
+        "question": "For every doctor at Westside Clinic, show the number of distinct patients with appointments and the total appointment count, including zero.",
+        "cosine": 0.7578
+      }
+    },
+    {
+      "id": "t015",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the highest amount among bills paid with Insurance as the payment method?",
+      "reference_sql": "SELECT MAX(amount) FROM billing WHERE payment_method = 'Insurance'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:173",
+        "question": "What amount was billed using the Insurance payment method in each bill issue month of 2023 that has matching bills?",
+        "cosine": 0.7481
+      }
+    },
+    {
+      "id": "t016",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the lowest cost recorded for an ECG treatment?",
+      "reference_sql": "SELECT MIN(cost) FROM treatments WHERE treatment_type = 'ECG'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:80",
+        "question": "Which treatment types have an average cost above 2,700?",
+        "cosine": 0.6559
+      }
+    },
+    {
+      "id": "t017",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many different reasons for visit appear in the appointments?",
+      "reference_sql": "SELECT COUNT(DISTINCT reason_for_visit) FROM appointments",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:42",
+        "question": "How many appointments are there for each reason for visit?",
+        "cosine": 0.8272
+      }
+    },
+    {
+      "id": "t018",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many different hospital branches are recorded for doctors?",
+      "reference_sql": "SELECT COUNT(DISTINCT hospital_branch) FROM doctors",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:28",
+        "question": "How many doctors work at each hospital branch?",
+        "cosine": 0.8141
+      }
+    },
+    {
+      "id": "t019",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "Which patients have the last name Moore? Show their patient IDs.",
+      "reference_sql": "SELECT patient_id FROM patients WHERE last_name = 'Moore'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 7,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:242",
+        "question": "List all patients whose first name is David, including their IDs and dates of birth to distinguish them.",
+        "cosine": 0.6981
+      }
+    },
+    {
+      "id": "t020",
+      "split": "test-v2",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many Therapy appointments were cancelled?",
+      "reference_sql": "SELECT COUNT(*) FROM appointments WHERE reason_for_visit = 'Therapy' AND status = 'Cancelled'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:64",
+        "question": "How many distinct patients have at least one cancelled appointment?",
+        "cosine": 0.7313
+      }
+    },
+    {
+      "id": "t021",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "For each insurance provider, how many female patients are there?",
+      "reference_sql": "SELECT insurance_provider, COUNT(*) FROM patients WHERE gender = 'F' GROUP BY insurance_provider",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:20",
+        "question": "Which recorded nonblank insurance providers have fewer than 10 patients?",
+        "cosine": 0.755
+      }
+    },
+    {
+      "id": "t022",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "What is the average years of experience of doctors at each hospital branch?",
+      "reference_sql": "SELECT hospital_branch, AVG(years_experience) FROM doctors GROUP BY hospital_branch",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:35",
+        "question": "What are the minimum and maximum years of doctor experience at each branch?",
+        "cosine": 0.8265
+      }
+    },
+    {
+      "id": "t023",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "Which doctor has the most appointments of any status? Show the doctor ID and the count.",
+      "reference_sql": "SELECT doctor_id, COUNT(*) AS n FROM appointments GROUP BY doctor_id ORDER BY n DESC, doctor_id LIMIT 1",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:188",
+        "question": "Which patients have appointments with at least three distinct doctors, counting every appointment status?",
+        "cosine": 0.8027
+      }
+    },
+    {
+      "id": "t024",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "Which reasons for visit have more than 42 appointments in total?",
+      "reference_sql": "SELECT reason_for_visit FROM appointments GROUP BY reason_for_visit HAVING COUNT(*) > 42",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 2,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:42",
+        "question": "How many appointments are there for each reason for visit?",
+        "cosine": 0.8025
+      }
+    },
+    {
+      "id": "t025",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "What is the total billed amount for each payment method, from highest to lowest?",
+      "reference_sql": "SELECT payment_method, SUM(amount) AS total FROM billing GROUP BY payment_method ORDER BY total DESC",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:231",
+        "question": "What is the total Paid bill amount for each payment method, showing all methods present in billing even when their Paid amount is zero?",
+        "cosine": 0.7715
+      }
+    },
+    {
+      "id": "t026",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "Which payment statuses have a total billed amount above 185,000?",
+      "reference_sql": "SELECT payment_status FROM billing GROUP BY payment_status HAVING SUM(amount) > 185000",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:87",
+        "question": "What is the total billed amount for each payment status?",
+        "cosine": 0.7337
+      }
+    },
+    {
+      "id": "t027",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "What is the average bill amount for each payment status, ordered from highest to lowest average?",
+      "reference_sql": "SELECT payment_status, AVG(amount) AS avg_amount FROM billing GROUP BY payment_status ORDER BY avg_amount DESC",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:90",
+        "question": "What is the average bill amount for each payment method, including all payment statuses?",
+        "cosine": 0.7662
+      }
+    },
+    {
+      "id": "t028",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "How many treatments does each treatment type have, for types whose average cost is above 2,600?",
+      "reference_sql": "SELECT treatment_type, COUNT(*) FROM treatments GROUP BY treatment_type HAVING AVG(cost) > 2600",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:80",
+        "question": "Which treatment types have an average cost above 2,700?",
+        "cosine": 0.9056
+      }
+    },
+    {
+      "id": "t029",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "For each specialization, how many doctors are there and what is their average years of experience?",
+      "reference_sql": "SELECT specialization, COUNT(*), AVG(years_experience) FROM doctors GROUP BY specialization",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:39",
+        "question": "How many doctors have under 10 years, 10 to 19 years, or at least 20 years of experience?",
+        "cosine": 0.8335
+      }
+    },
+    {
+      "id": "t030",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "How many patients were born in each decade? Show each decade as its first year as a number (for example 1950 for the 1950s).",
+      "reference_sql": "SELECT YEAR(date_of_birth) - YEAR(date_of_birth) % 10 AS decade, COUNT(*) FROM patients GROUP BY decade",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 6,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:24",
+        "question": "How many patients were born in each month of the year that has births recorded?",
+        "cosine": 0.7974
+      }
+    },
+    {
+      "id": "t031",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "Which insurance providers have more than 16 patients?",
+      "reference_sql": "SELECT insurance_provider FROM patients GROUP BY insurance_provider HAVING COUNT(*) > 16",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:20",
+        "question": "Which recorded nonblank insurance providers have fewer than 10 patients?",
+        "cosine": 0.7787
+      }
+    },
+    {
+      "id": "t032",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "How many appointments are recorded in each month from July to December 2023, in month order? Show months as YYYY-MM.",
+      "reference_sql": "SELECT DATE_FORMAT(appointment_date, '%Y-%m') AS m, COUNT(*) FROM appointments WHERE appointment_date >= '2023-07-01' AND appointment_date < '2024-01-01' GROUP BY m ORDER BY m",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 6,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:172",
+        "question": "How many appointments are recorded in each month from November 2022 through February 2023? Omit months with no appointments.",
+        "cosine": 0.8424
+      }
+    },
+    {
+      "id": "t033",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "What is the total treatment cost for each treatment description?",
+      "reference_sql": "SELECT description, SUM(cost) FROM treatments GROUP BY description",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:76",
+        "question": "Which treatment types have a total treatment cost above 100,000?",
+        "cosine": 0.788
+      }
+    },
+    {
+      "id": "t034",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "Which treatment type has the lowest average cost?",
+      "reference_sql": "SELECT treatment_type FROM treatments GROUP BY treatment_type ORDER BY AVG(cost), treatment_type LIMIT 1",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:80",
+        "question": "Which treatment types have an average cost above 2,700?",
+        "cosine": 0.8244
+      }
+    },
+    {
+      "id": "t035",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "What is the largest single bill amount for each payment method?",
+      "reference_sql": "SELECT payment_method, MAX(amount) FROM billing GROUP BY payment_method",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:89",
+        "question": "Which payment method has the largest total amount of Failed bills? Use the method name to break ties.",
+        "cosine": 0.7877
+      }
+    },
+    {
+      "id": "t036",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "For each appointment status, how many distinct patients have an appointment with that status?",
+      "reference_sql": "SELECT status, COUNT(DISTINCT patient_id) FROM appointments GROUP BY status",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:56",
+        "question": "How many distinct patients have at least one appointment of any status?",
+        "cosine": 0.9038
+      }
+    },
+    {
+      "id": "t037",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "How many distinct patients has each doctor had appointments with? Order by that number from most to fewest, then by doctor ID.",
+      "reference_sql": "SELECT doctor_id, COUNT(DISTINCT patient_id) AS n FROM appointments GROUP BY doctor_id ORDER BY n DESC, doctor_id",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 10,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:153",
+        "question": "For every patient, how many distinct doctors have they had Completed appointments with, including zero?",
+        "cosine": 0.8553
+      }
+    },
+    {
+      "id": "t038",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "How many patients of each gender does each insurance provider have?",
+      "reference_sql": "SELECT insurance_provider, gender, COUNT(*) FROM patients GROUP BY insurance_provider, gender",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 8,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:2",
+        "question": "How many patients are there for each recorded gender?",
+        "cosine": 0.7739
+      }
+    },
+    {
+      "id": "t039",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "Which months of 2023 had fewer than 15 appointments? Show months as YYYY-MM.",
+      "reference_sql": "SELECT DATE_FORMAT(appointment_date, '%Y-%m') AS m FROM appointments WHERE appointment_date >= '2023-01-01' AND appointment_date < '2024-01-01' GROUP BY m HAVING COUNT(*) < 15",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:172",
+        "question": "How many appointments are recorded in each month from November 2022 through February 2023? Omit months with no appointments.",
+        "cosine": 0.816
+      }
+    },
+    {
+      "id": "t040",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "easy",
+      "question": "What is the average years of experience of doctors at Central Hospital?",
+      "reference_sql": "SELECT AVG(years_experience) FROM doctors WHERE hospital_branch = 'Central Hospital'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:37",
+        "question": "Which doctors have between 10 and 20 years of experience, inclusive?",
+        "cosine": 0.7369
+      }
+    },
+    {
+      "id": "t041",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "How many Failed bills are there for each payment method?",
+      "reference_sql": "SELECT payment_method, COUNT(*) FROM billing WHERE payment_status = 'Failed' GROUP BY payment_method",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:89",
+        "question": "Which payment method has the largest total amount of Failed bills? Use the method name to break ties.",
+        "cosine": 0.824
+      }
+    },
+    {
+      "id": "t042",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "What is the total treatment cost in each quarter of 2023? Number the quarters 1 to 4 and list them in quarter order.",
+      "reference_sql": "SELECT CASE WHEN MONTH(treatment_date) <= 3 THEN 1 WHEN MONTH(treatment_date) <= 6 THEN 2 WHEN MONTH(treatment_date) <= 9 THEN 3 ELSE 4 END AS q, SUM(cost) FROM treatments WHERE treatment_date >= '2023-01-01' AND treatment_date < '2024-01-01' GROUP BY q ORDER BY q",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:71",
+        "question": "What is the total treatment cost in each month of 2023 that has treatment records?",
+        "cosine": 0.7993
+      }
+    },
+    {
+      "id": "t043",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "Which combinations of treatment type and description have more than 15 treatment records?",
+      "reference_sql": "SELECT treatment_type, description FROM treatments GROUP BY treatment_type, description HAVING COUNT(*) > 15",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:72",
+        "question": "How many treatments are recorded for each treatment type and description combination?",
+        "cosine": 0.8499
+      }
+    },
+    {
+      "id": "t044",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "How many patients registered in each year with each insurance provider?",
+      "reference_sql": "SELECT YEAR(registration_date) AS y, insurance_provider, COUNT(*) FROM patients GROUP BY y, insurance_provider",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 12,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:5",
+        "question": "How many patients registered in each calendar year that has registrations?",
+        "cosine": 0.7928
+      }
+    },
+    {
+      "id": "t045",
+      "split": "test-v2",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "question": "What is the average treatment cost in each month of 2023, in month order? Show months as YYYY-MM.",
+      "reference_sql": "SELECT DATE_FORMAT(treatment_date, '%Y-%m') AS m, AVG(cost) FROM treatments WHERE treatment_date >= '2023-01-01' AND treatment_date < '2024-01-01' GROUP BY m ORDER BY m",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 12,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:71",
+        "question": "What is the total treatment cost in each month of 2023 that has treatment records?",
+        "cosine": 0.7898
+      }
+    },
+    {
+      "id": "t046",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "easy",
+      "question": "How many treatments were performed in April 2023?",
+      "reference_sql": "SELECT COUNT(*) FROM treatments WHERE treatment_date >= '2023-04-01' AND treatment_date < '2023-05-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:170",
+        "question": "Which treatments are dated from 1 December through 15 December 2023, inclusive?",
+        "cosine": 0.7223
+      }
+    },
+    {
+      "id": "t047",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "What is the total amount of bills issued in the first quarter of 2023?",
+      "reference_sql": "SELECT SUM(amount) FROM billing WHERE bill_date >= '2023-01-01' AND bill_date < '2023-04-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:167",
+        "question": "What is the total amount of bills issued in the fourth quarter of 2023?",
+        "cosine": 0.8296
+      }
+    },
+    {
+      "id": "t048",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "easy",
+      "question": "Which appointments took place on 14 February 2023? Show their appointment IDs.",
+      "reference_sql": "SELECT appointment_id FROM appointments WHERE appointment_date = '2023-02-14'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:43",
+        "question": "Which appointments are dated 15 June 2023?",
+        "cosine": 0.8169
+      }
+    },
+    {
+      "id": "t049",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "How many patients registered between 1 March 2022 and 31 August 2022, inclusive?",
+      "reference_sql": "SELECT COUNT(*) FROM patients WHERE registration_date >= '2022-03-01' AND registration_date < '2022-09-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:176",
+        "question": "How many patients registered in the last three calendar months of 2023?",
+        "cosine": 0.7597
+      }
+    },
+    {
+      "id": "t050",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "How many appointments are dated from 24 December 2023 through 31 December 2023, inclusive?",
+      "reference_sql": "SELECT COUNT(*) FROM appointments WHERE appointment_date >= '2023-12-24' AND appointment_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:63",
+        "question": "Which appointments are dated from 1 May 2023 through 7 May 2023, inclusive?",
+        "cosine": 0.8895
+      }
+    },
+    {
+      "id": "t051",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "How many Completed appointments were there in each month of the first half of 2023, in month order? Show months as YYYY-MM.",
+      "reference_sql": "SELECT DATE_FORMAT(appointment_date, '%Y-%m') AS m, COUNT(*) FROM appointments WHERE status = 'Completed' AND appointment_date >= '2023-01-01' AND appointment_date < '2023-07-01' GROUP BY m ORDER BY m",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 6,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:172",
+        "question": "How many appointments are recorded in each month from November 2022 through February 2023? Omit months with no appointments.",
+        "cosine": 0.8108
+      }
+    },
+    {
+      "id": "t052",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "Which treatments performed in November 2023 cost more than 3,000? Show their treatment IDs.",
+      "reference_sql": "SELECT treatment_id FROM treatments WHERE treatment_date >= '2023-11-01' AND treatment_date < '2023-12-01' AND cost > 3000",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 9,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:69",
+        "question": "Which treatments cost more than 4,500?",
+        "cosine": 0.7283
+      }
+    },
+    {
+      "id": "t053",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "How many bills were issued on a Saturday or a Sunday?",
+      "reference_sql": "SELECT COUNT(*) FROM billing WHERE DATE_FORMAT(bill_date, '%w') IN ('0', '6')",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:101",
+        "question": "Which bills were issued from 1 July through 7 July 2023, inclusive?",
+        "cosine": 0.7299
+      }
+    },
+    {
+      "id": "t054",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "hard",
+      "question": "Which patients were older than 65 in completed years on 1 January 2024? Show their patient IDs.",
+      "reference_sql": "SELECT patient_id FROM patients WHERE TIMESTAMPDIFF(YEAR, date_of_birth, '2024-01-01') > 65",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 6,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:10",
+        "question": "How many patients are currently under 30, aged 30 to 49, aged 50 to 69, or aged 70 and above?",
+        "cosine": 0.7629
+      }
+    },
+    {
+      "id": "t055",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "How many appointments start from 12:00 up to but not including 15:00?",
+      "reference_sql": "SELECT COUNT(*) FROM appointments WHERE appointment_time >= '12:00:00' AND appointment_time < '15:00:00'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:47",
+        "question": "Which appointments start at 4 PM or later?",
+        "cosine": 0.8082
+      }
+    },
+    {
+      "id": "t056",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "How many patients registered in each quarter of 2022? Number the quarters 1 to 4 and list them in quarter order.",
+      "reference_sql": "SELECT CASE WHEN MONTH(registration_date) <= 3 THEN 1 WHEN MONTH(registration_date) <= 6 THEN 2 WHEN MONTH(registration_date) <= 9 THEN 3 ELSE 4 END AS q, COUNT(*) FROM patients WHERE registration_date >= '2022-01-01' AND registration_date < '2023-01-01' GROUP BY q ORDER BY q",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:18",
+        "question": "How many patients registered in each month of 2023 that has registrations?",
+        "cosine": 0.7961
+      }
+    },
+    {
+      "id": "t057",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "Which month of 2023 had the lowest total treatment cost? Show months as YYYY-MM.",
+      "reference_sql": "SELECT DATE_FORMAT(treatment_date, '%Y-%m') AS m FROM treatments WHERE treatment_date >= '2023-01-01' AND treatment_date < '2024-01-01' GROUP BY m ORDER BY SUM(cost), m LIMIT 1",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:71",
+        "question": "What is the total treatment cost in each month of 2023 that has treatment records?",
+        "cosine": 0.7519
+      }
+    },
+    {
+      "id": "t058",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "How many appointments fall on a Monday?",
+      "reference_sql": "SELECT COUNT(*) FROM appointments WHERE DATE_FORMAT(appointment_date, '%w') = '1'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:48",
+        "question": "How many appointments fall on each weekday that appears in the data, ordered Sunday through Saturday?",
+        "cosine": 0.7689
+      }
+    },
+    {
+      "id": "t059",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "List the bills issued from 10 March 2023 through 20 March 2023, inclusive, with bill ID, date and amount, ordered by date and then bill ID.",
+      "reference_sql": "SELECT bill_id, bill_date, amount FROM billing WHERE bill_date >= '2023-03-10' AND bill_date < '2023-03-21' ORDER BY bill_date, bill_id",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:101",
+        "question": "Which bills were issued from 1 July through 7 July 2023, inclusive?",
+        "cosine": 0.8678
+      }
+    },
+    {
+      "id": "t060",
+      "split": "test-v2",
+      "category": "dates",
+      "difficulty": "medium",
+      "question": "What is the total amount of Paid bills issued in the second half of 2023?",
+      "reference_sql": "SELECT SUM(amount) FROM billing WHERE payment_status = 'Paid' AND bill_date >= '2023-07-01' AND bill_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:93",
+        "question": "For bills issued in 2023 and currently marked Paid, what is the total amount by bill issue month?",
+        "cosine": 0.7707
+      }
+    },
+    {
+      "id": "t061",
+      "split": "test-v2",
+      "category": "relative_dates",
+      "difficulty": "medium",
+      "question": "How many appointments were there last month?",
+      "reference_sql": "SELECT COUNT(*) FROM appointments WHERE appointment_date >= '2023-12-01' AND appointment_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:172",
+        "question": "How many appointments are recorded in each month from November 2022 through February 2023? Omit months with no appointments.",
+        "cosine": 0.7777
+      }
+    },
+    {
+      "id": "t062",
+      "split": "test-v2",
+      "category": "relative_dates",
+      "difficulty": "medium",
+      "question": "What was the total billed amount last month?",
+      "reference_sql": "SELECT SUM(amount) FROM billing WHERE bill_date >= '2023-12-01' AND bill_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:168",
+        "question": "Which bill issue month of 2023 has the highest total billed amount? Use the earliest month to break ties.",
+        "cosine": 0.7243
+      }
+    },
+    {
+      "id": "t063",
+      "split": "test-v2",
+      "category": "relative_dates",
+      "difficulty": "medium",
+      "question": "How many treatments were recorded last year?",
+      "reference_sql": "SELECT COUNT(*) FROM treatments WHERE treatment_date >= '2023-01-01' AND treatment_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:72",
+        "question": "How many treatments are recorded for each treatment type and description combination?",
+        "cosine": 0.7293
+      }
+    },
+    {
+      "id": "t064",
+      "split": "test-v2",
+      "category": "relative_dates",
+      "difficulty": "medium",
+      "question": "How many appointments were cancelled last month?",
+      "reference_sql": "SELECT COUNT(*) FROM appointments WHERE status = 'Cancelled' AND appointment_date >= '2023-12-01' AND appointment_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:44",
+        "question": "How many appointments were cancelled or marked as no-shows?",
+        "cosine": 0.7647
+      }
+    },
+    {
+      "id": "t065",
+      "split": "test-v2",
+      "category": "relative_dates",
+      "difficulty": "medium",
+      "question": "How many patients registered last year?",
+      "reference_sql": "SELECT COUNT(*) FROM patients WHERE registration_date >= '2023-01-01' AND registration_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:5",
+        "question": "How many patients registered in each calendar year that has registrations?",
+        "cosine": 0.7819
+      }
+    },
+    {
+      "id": "t066",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "List the appointments of doctor Linda Wilson with their date and status, ordered by date and then appointment ID.",
+      "reference_sql": "SELECT a.appointment_id, a.appointment_date, a.status FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id WHERE d.first_name = 'Linda' AND d.last_name = 'Wilson' ORDER BY a.appointment_date, a.appointment_id",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 19,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:199",
+        "question": "Show appointments dated 25 October 2023 with patient and doctor names, regardless of status.",
+        "cosine": 0.8147
+      }
+    },
+    {
+      "id": "t067",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "How many appointments of any status belong to patients insured by WellnessCorp?",
+      "reference_sql": "SELECT COUNT(*) FROM appointments a JOIN patients p ON a.patient_id = p.patient_id WHERE p.insurance_provider = 'WellnessCorp'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:140",
+        "question": "How many Failed bills belong to billed patients whose insurance provider is WellnessCorp?",
+        "cosine": 0.7469
+      }
+    },
+    {
+      "id": "t068",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "How many Completed appointments does each doctor at Central Hospital have? Show the doctor ID and count, only for doctors with at least one.",
+      "reference_sql": "SELECT d.doctor_id, COUNT(*) FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id WHERE d.hospital_branch = 'Central Hospital' AND a.status = 'Completed' GROUP BY d.doctor_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:147",
+        "question": "How many Completed appointments does every doctor have, including doctors with zero?",
+        "cosine": 0.7824
+      }
+    },
+    {
+      "id": "t069",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "How many Cancelled appointments are there at each hospital branch?",
+      "reference_sql": "SELECT d.hospital_branch, COUNT(*) FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id WHERE a.status = 'Cancelled' GROUP BY d.hospital_branch",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:44",
+        "question": "How many appointments were cancelled or marked as no-shows?",
+        "cosine": 0.7691
+      }
+    },
+    {
+      "id": "t070",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "Which patients have had at least one Emergency appointment? List each patient ID once.",
+      "reference_sql": "SELECT DISTINCT p.patient_id FROM appointments a JOIN patients p ON a.patient_id = p.patient_id WHERE a.reason_for_visit = 'Emergency'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 25,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:56",
+        "question": "How many distinct patients have at least one appointment of any status?",
+        "cosine": 0.7559
+      }
+    },
+    {
+      "id": "t071",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "How many No-show appointments are there for each doctor specialization?",
+      "reference_sql": "SELECT d.specialization, COUNT(*) FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id WHERE a.status = 'No-show' GROUP BY d.specialization",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:44",
+        "question": "How many appointments were cancelled or marked as no-shows?",
+        "cosine": 0.7494
+      }
+    },
+    {
+      "id": "t072",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "What is the total amount of Failed bills for billed patients of each gender?",
+      "reference_sql": "SELECT p.gender, SUM(b.amount) FROM billing b JOIN patients p ON b.patient_id = p.patient_id WHERE b.payment_status = 'Failed' GROUP BY p.gender",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 2,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:140",
+        "question": "How many Failed bills belong to billed patients whose insurance provider is WellnessCorp?",
+        "cosine": 0.7629
+      }
+    },
+    {
+      "id": "t073",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "hard",
+      "question": "Which billed patients have Pending bills totaling more than 8,000? Show the patient ID and the Pending total.",
+      "reference_sql": "SELECT b.patient_id, SUM(b.amount) FROM billing b WHERE b.payment_status = 'Pending' GROUP BY b.patient_id HAVING SUM(b.amount) > 8000",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 6,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:110",
+        "question": "Which billed patients have both a Pending bill and a Failed bill?",
+        "cosine": 0.7902
+      }
+    },
+    {
+      "id": "t074",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "What is the average treatment cost for each appointment status?",
+      "reference_sql": "SELECT a.status, AVG(t.cost) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id GROUP BY a.status",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:80",
+        "question": "Which treatment types have an average cost above 2,700?",
+        "cosine": 0.7676
+      }
+    },
+    {
+      "id": "t075",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "Which doctors has patient P012 had appointments with, of any status? List each doctor ID once.",
+      "reference_sql": "SELECT DISTINCT a.doctor_id FROM appointments a WHERE a.patient_id = 'P012'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 8,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:116",
+        "question": "Which doctors has patient P001 had a Completed appointment with?",
+        "cosine": 0.7703
+      }
+    },
+    {
+      "id": "t076",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "How many appointments of any status does each Oncology doctor have? Show the doctor ID and count.",
+      "reference_sql": "SELECT d.doctor_id, COUNT(*) FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id WHERE d.specialization = 'Oncology' GROUP BY d.doctor_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 2,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:115",
+        "question": "Which patients have more than six appointments, counting every status?",
+        "cosine": 0.8224
+      }
+    },
+    {
+      "id": "t077",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "Which female patients have at least 5 appointments of any status? Show their patient IDs.",
+      "reference_sql": "SELECT p.patient_id FROM appointments a JOIN patients p ON a.patient_id = p.patient_id WHERE p.gender = 'F' GROUP BY p.patient_id HAVING COUNT(*) >= 5",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:119",
+        "question": "For female patients, how many appointments of any status are recorded for each reason for visit?",
+        "cosine": 0.8127
+      }
+    },
+    {
+      "id": "t078",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "What is the total amount of Paid bills for billed patients of each insurance provider?",
+      "reference_sql": "SELECT p.insurance_provider, SUM(b.amount) FROM billing b JOIN patients p ON b.patient_id = p.patient_id WHERE b.payment_status = 'Paid' GROUP BY p.insurance_provider",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:124",
+        "question": "Which 10 billed patients have the largest totals of Paid bills?",
+        "cosine": 0.7969
+      }
+    },
+    {
+      "id": "t079",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "List the Scheduled appointments in December 2023 with their appointment ID and the doctor's last name.",
+      "reference_sql": "SELECT a.appointment_id, d.last_name FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id WHERE a.status = 'Scheduled' AND a.appointment_date >= '2023-12-01' AND a.appointment_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 2,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:199",
+        "question": "Show appointments dated 25 October 2023 with patient and doctor names, regardless of status.",
+        "cosine": 0.8301
+      }
+    },
+    {
+      "id": "t080",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "Which patients who registered in 2023 have at least one Failed bill? List each patient ID once.",
+      "reference_sql": "SELECT DISTINCT p.patient_id FROM billing b JOIN patients p ON b.patient_id = p.patient_id WHERE b.payment_status = 'Failed' AND p.registration_date >= '2023-01-01' AND p.registration_date < '2024-01-01'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 10,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:110",
+        "question": "Which billed patients have both a Pending bill and a Failed bill?",
+        "cosine": 0.761
+      }
+    },
+    {
+      "id": "t081",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "How many MRI treatments are linked to appointments whose reason for visit is Checkup?",
+      "reference_sql": "SELECT COUNT(*) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id WHERE t.treatment_type = 'MRI' AND a.reason_for_visit = 'Checkup'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:127",
+        "question": "Which appointments have at least one MRI treatment? Show each appointment once.",
+        "cosine": 0.7572
+      }
+    },
+    {
+      "id": "t082",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "How many treatments of each type are linked to Emergency appointments?",
+      "reference_sql": "SELECT t.treatment_type, COUNT(*) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id WHERE a.reason_for_visit = 'Emergency' GROUP BY t.treatment_type",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 5,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:156",
+        "question": "How many appointments and distinct treatment types are associated with every doctor, including doctors with no appointments?",
+        "cosine": 0.7824
+      }
+    },
+    {
+      "id": "t083",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "How many bills does each payment method have for male billed patients?",
+      "reference_sql": "SELECT b.payment_method, COUNT(*) FROM billing b JOIN patients p ON b.patient_id = p.patient_id WHERE p.gender = 'M' GROUP BY b.payment_method",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:125",
+        "question": "How many bills and what total amount belong to billed patients of each gender?",
+        "cosine": 0.747
+      }
+    },
+    {
+      "id": "t084",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "hard",
+      "question": "Which billed patients have a total billed amount above 15,000 across all their bills? Show the patient ID and total.",
+      "reference_sql": "SELECT b.patient_id, SUM(b.amount) FROM billing b GROUP BY b.patient_id HAVING SUM(b.amount) > 15000",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 9,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:124",
+        "question": "Which 10 billed patients have the largest totals of Paid bills?",
+        "cosine": 0.7824
+      }
+    },
+    {
+      "id": "t085",
+      "split": "test-v2",
+      "category": "join_2",
+      "difficulty": "medium",
+      "question": "What is the average age in completed years on 1 January 2024 of the patients each doctor has had appointments with, counting each appointment once? Show the doctor ID and the average.",
+      "reference_sql": "SELECT a.doctor_id, AVG(TIMESTAMPDIFF(YEAR, p.date_of_birth, '2024-01-01')) FROM appointments a JOIN patients p ON a.patient_id = p.patient_id GROUP BY a.doctor_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 10,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:237",
+        "question": "For every patient, count Completed appointments during May 2023, including zero.",
+        "cosine": 0.7987
+      }
+    },
+    {
+      "id": "t086",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "Which doctor is linked to the highest total billed amount through their appointments and treatments? Show the doctor ID and total.",
+      "reference_sql": "SELECT a.doctor_id, SUM(b.amount) AS s FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id GROUP BY a.doctor_id ORDER BY s DESC, a.doctor_id LIMIT 1",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:213",
+        "question": "Which treatments have a total billed amount greater than their recorded treatment cost?",
+        "cosine": 0.7652
+      }
+    },
+    {
+      "id": "t087",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "What is the average treatment cost for each doctor specialization?",
+      "reference_sql": "SELECT d.specialization, AVG(t.cost) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id GROUP BY d.specialization",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:80",
+        "question": "Which treatment types have an average cost above 2,700?",
+        "cosine": 0.7848
+      }
+    },
+    {
+      "id": "t088",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "What is the total amount of Failed bills for each doctor specialization?",
+      "reference_sql": "SELECT d.specialization, SUM(b.amount) FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE b.payment_status = 'Failed' GROUP BY d.specialization",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:200",
+        "question": "What is the total billed amount for each hospital branch and specialization with bills?",
+        "cosine": 0.724
+      }
+    },
+    {
+      "id": "t089",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "Which patients have had an MRI treatment in an appointment with an Oncology doctor? List each patient ID once.",
+      "reference_sql": "SELECT DISTINCT a.patient_id FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE t.treatment_type = 'MRI' AND d.specialization = 'Oncology'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 8,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:194",
+        "question": "Which patients have a Chemotherapy treatment record through their appointments?",
+        "cosine": 0.7058
+      }
+    },
+    {
+      "id": "t090",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "How many Chemotherapy treatments are linked to each hospital branch?",
+      "reference_sql": "SELECT d.hospital_branch, COUNT(*) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE t.treatment_type = 'Chemotherapy' GROUP BY d.hospital_branch",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:79",
+        "question": "How many Chemotherapy treatments have the description Advanced protocol?",
+        "cosine": 0.7358
+      }
+    },
+    {
+      "id": "t091",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "What is the total treatment cost of Completed appointments for each doctor? Show the doctor ID and total.",
+      "reference_sql": "SELECT a.doctor_id, SUM(t.cost) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id WHERE a.status = 'Completed' GROUP BY a.doctor_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 10,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:240",
+        "question": "Show every appointment for doctor D009 with its number of treatments and total treatment cost, leaving the cost NULL when there are no treatments.",
+        "cosine": 0.8162
+      }
+    },
+    {
+      "id": "t092",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "For bills paid with the Insurance payment method, which billed patients have a total above 5,000? Show patient ID, insurance provider and total.",
+      "reference_sql": "SELECT p.patient_id, p.insurance_provider, SUM(b.amount) FROM billing b JOIN patients p ON b.patient_id = p.patient_id WHERE b.payment_method = 'Insurance' GROUP BY p.patient_id, p.insurance_provider HAVING SUM(b.amount) > 5000",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 12,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:109",
+        "question": "List all bills belonging to billed patient P005, regardless of payment status.",
+        "cosine": 0.7706
+      }
+    },
+    {
+      "id": "t093",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "extra",
+      "question": "Which doctors are linked through their appointments and treatments to Failed bills totaling more than 25,000? Show their doctor IDs.",
+      "reference_sql": "SELECT a.doctor_id FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id WHERE b.payment_status = 'Failed' GROUP BY a.doctor_id HAVING SUM(b.amount) > 25000",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 2,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:140",
+        "question": "How many Failed bills belong to billed patients whose insurance provider is WellnessCorp?",
+        "cosine": 0.7232
+      }
+    },
+    {
+      "id": "t094",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "How many distinct patients received Physiotherapy in appointments with doctors at Westside Clinic?",
+      "reference_sql": "SELECT COUNT(DISTINCT a.patient_id) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE t.treatment_type = 'Physiotherapy' AND d.hospital_branch = 'Westside Clinic'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:186",
+        "question": "For every doctor at Westside Clinic, show the number of distinct patients with appointments and the total appointment count, including zero.",
+        "cosine": 0.7806
+      }
+    },
+    {
+      "id": "t095",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "extra",
+      "question": "For each doctor specialization, what is the total amount of bills paid by Credit Card?",
+      "reference_sql": "SELECT d.specialization, SUM(b.amount) FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE b.payment_method = 'Credit Card' GROUP BY d.specialization",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:200",
+        "question": "What is the total billed amount for each hospital branch and specialization with bills?",
+        "cosine": 0.7681
+      }
+    },
+    {
+      "id": "t096",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "For Emergency appointments, what is the average bill amount in each payment status?",
+      "reference_sql": "SELECT b.payment_status, AVG(b.amount) FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id WHERE a.reason_for_visit = 'Emergency' GROUP BY b.payment_status",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:233",
+        "question": "List only appointments with a bill above 1,000, showing each appointment once even if several bills qualify.",
+        "cosine": 0.7542
+      }
+    },
+    {
+      "id": "t097",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "medium",
+      "question": "Which treatment types have a total billed amount above 110,000?",
+      "reference_sql": "SELECT t.treatment_type FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id GROUP BY t.treatment_type HAVING SUM(b.amount) > 110000",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:76",
+        "question": "Which treatment types have a total treatment cost above 100,000?",
+        "cosine": 0.8344
+      }
+    },
+    {
+      "id": "t098",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "extra",
+      "question": "List treatments costing more than 4,800 with treatment ID, cost, the patient's last name and the doctor's last name, most expensive first.",
+      "reference_sql": "SELECT t.treatment_id, t.cost, p.last_name, d.last_name FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id JOIN patients p ON a.patient_id = p.patient_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE t.cost > 4800 ORDER BY t.cost DESC, t.treatment_id",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 10,
+      "reference_columns": 4,
+      "nearest_kb_example": {
+        "id": "example:69",
+        "question": "Which treatments cost more than 4,500?",
+        "cosine": 0.8215
+      }
+    },
+    {
+      "id": "t099",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "How many bills are linked through their treatment to appointments with status Cancelled?",
+      "reference_sql": "SELECT COUNT(*) FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id WHERE a.status = 'Cancelled'",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:44",
+        "question": "How many appointments were cancelled or marked as no-shows?",
+        "cosine": 0.7209
+      }
+    },
+    {
+      "id": "t100",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "What is the average X-Ray treatment cost at each hospital branch?",
+      "reference_sql": "SELECT d.hospital_branch, AVG(t.cost) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE t.treatment_type = 'X-Ray' GROUP BY d.hospital_branch",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:193",
+        "question": "What is the average cost per treatment record at each hospital branch with treatments?",
+        "cosine": 0.755
+      }
+    },
+    {
+      "id": "t101",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "extra",
+      "question": "Which doctor is linked to the most distinct appointment patients with a Paid bill? Show doctor ID and the count, breaking ties by doctor ID.",
+      "reference_sql": "SELECT a.doctor_id, COUNT(DISTINCT a.patient_id) AS n FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id WHERE b.payment_status = 'Paid' GROUP BY a.doctor_id ORDER BY n DESC, a.doctor_id LIMIT 1",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:31",
+        "question": "Show the three most experienced doctors, using doctor ID to break ties.",
+        "cosine": 0.7687
+      }
+    },
+    {
+      "id": "t102",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "For patients insured by MedCare Plus, what is the total treatment cost of each treatment type, through their appointments?",
+      "reference_sql": "SELECT t.treatment_type, SUM(t.cost) FROM treatments t JOIN appointments a ON t.appointment_id = a.appointment_id JOIN patients p ON a.patient_id = p.patient_id WHERE p.insurance_provider = 'MedCare Plus' GROUP BY t.treatment_type",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 5,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:76",
+        "question": "Which treatment types have a total treatment cost above 100,000?",
+        "cosine": 0.7152
+      }
+    },
+    {
+      "id": "t103",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "extra",
+      "question": "For each doctor at Eastside Clinic with Pending bills, what is the total amount of those Pending bills? Show the doctor ID and total.",
+      "reference_sql": "SELECT d.doctor_id, SUM(b.amount) FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE d.hospital_branch = 'Eastside Clinic' AND b.payment_status = 'Pending' GROUP BY d.doctor_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:186",
+        "question": "For every doctor at Westside Clinic, show the number of distinct patients with appointments and the total appointment count, including zero.",
+        "cosine": 0.7717
+      }
+    },
+    {
+      "id": "t104",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "extra",
+      "question": "What is the total billed amount in each bill issue month of 2023 for appointments with Pediatrics doctors, in month order? Show months as YYYY-MM.",
+      "reference_sql": "SELECT DATE_FORMAT(b.bill_date, '%Y-%m') AS m, SUM(b.amount) FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id JOIN appointments a ON t.appointment_id = a.appointment_id JOIN doctors d ON a.doctor_id = d.doctor_id WHERE d.specialization = 'Pediatrics' AND b.bill_date >= '2023-01-01' AND b.bill_date < '2024-01-01' GROUP BY m ORDER BY m",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 12,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:92",
+        "question": "What is the total amount billed in each month of 2023, using the bill issue date and showing months with bills only?",
+        "cosine": 0.7856
+      }
+    },
+    {
+      "id": "t105",
+      "split": "test-v2",
+      "category": "join_3plus",
+      "difficulty": "hard",
+      "question": "Which patients have had appointments with doctors of all three specializations? Show their patient IDs.",
+      "reference_sql": "SELECT a.patient_id FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id GROUP BY a.patient_id HAVING COUNT(DISTINCT d.specialization) = 3",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 16,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:188",
+        "question": "Which patients have appointments with at least three distinct doctors, counting every appointment status?",
+        "cosine": 0.7974
+      }
+    },
+    {
+      "id": "t106",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "hard",
+      "question": "Which doctors have no Emergency appointments at all? Show their doctor IDs.",
+      "reference_sql": "SELECT d.doctor_id FROM doctors d LEFT JOIN appointments a ON a.doctor_id = d.doctor_id AND a.reason_for_visit = 'Emergency' WHERE a.appointment_id IS NULL",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 1,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:238",
+        "question": "Which doctors had no Completed appointments during May 2023, including doctors with no appointments at all?",
+        "cosine": 0.7539
+      }
+    },
+    {
+      "id": "t107",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "hard",
+      "question": "For every insurance provider, how many No-show appointments do its patients have? Include providers with zero.",
+      "reference_sql": "SELECT p.insurance_provider, COUNT(a.appointment_id) FROM patients p LEFT JOIN appointments a ON a.patient_id = p.patient_id AND a.status = 'No-show' GROUP BY p.insurance_provider",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:206",
+        "question": "Show every appointment with its total billed amount, explicitly displaying zero when it has no bills.",
+        "cosine": 0.7692
+      }
+    },
+    {
+      "id": "t108",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "hard",
+      "question": "Which patients have no Paid bills, including patients with no bills at all? Show their patient IDs.",
+      "reference_sql": "SELECT p.patient_id FROM patients p LEFT JOIN billing b ON b.patient_id = p.patient_id AND b.payment_status = 'Paid' WHERE b.bill_id IS NULL",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 16,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:150",
+        "question": "What is every patient's total amount of Paid bills, showing zero for patients with no Paid bills?",
+        "cosine": 0.8071
+      }
+    },
+    {
+      "id": "t109",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "hard",
+      "question": "For every doctor, how many Therapy appointments are there? Show the doctor ID and count, including doctors with zero.",
+      "reference_sql": "SELECT d.doctor_id, COUNT(a.appointment_id) FROM doctors d LEFT JOIN appointments a ON a.doctor_id = d.doctor_id AND a.reason_for_visit = 'Therapy' GROUP BY d.doctor_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 10,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:147",
+        "question": "How many Completed appointments does every doctor have, including doctors with zero?",
+        "cosine": 0.8435
+      }
+    },
+    {
+      "id": "t110",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "hard",
+      "question": "Which patients have never had a Cancelled appointment, including patients with no appointments? Show their patient IDs.",
+      "reference_sql": "SELECT p.patient_id FROM patients p LEFT JOIN appointments a ON a.patient_id = p.patient_id AND a.status = 'Cancelled' WHERE a.appointment_id IS NULL",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 14,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:152",
+        "question": "Which patients have never had a Completed appointment?",
+        "cosine": 0.7747
+      }
+    },
+    {
+      "id": "t111",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "hard",
+      "question": "For every hospital branch recorded in doctors, how many No-show appointments are there? Include branches with zero.",
+      "reference_sql": "SELECT d.hospital_branch, COUNT(a.appointment_id) FROM doctors d LEFT JOIN appointments a ON a.doctor_id = d.doctor_id AND a.status = 'No-show' GROUP BY d.hospital_branch",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:226",
+        "question": "For every branch recorded in doctors, show its appointment count, including branches with zero appointments.",
+        "cosine": 0.863
+      }
+    },
+    {
+      "id": "t112",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "hard",
+      "question": "For every doctor, how many distinct patients had No-show appointments with them? Show the doctor ID and count, including doctors with zero.",
+      "reference_sql": "SELECT d.doctor_id, COUNT(DISTINCT a.patient_id) FROM doctors d LEFT JOIN appointments a ON a.doctor_id = d.doctor_id AND a.status = 'No-show' GROUP BY d.doctor_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 10,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:153",
+        "question": "For every patient, how many distinct doctors have they had Completed appointments with, including zero?",
+        "cosine": 0.8496
+      }
+    },
+    {
+      "id": "t113",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "extra",
+      "question": "Which doctors had no Completed appointments in the fourth quarter of 2023? Show their doctor IDs.",
+      "reference_sql": "SELECT d.doctor_id FROM doctors d LEFT JOIN appointments a ON a.doctor_id = d.doctor_id AND a.status = 'Completed' AND a.appointment_date >= '2023-10-01' AND a.appointment_date < '2024-01-01' WHERE a.appointment_id IS NULL",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 5,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:238",
+        "question": "Which doctors had no Completed appointments during May 2023, including doctors with no appointments at all?",
+        "cosine": 0.8289
+      }
+    },
+    {
+      "id": "t114",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "extra",
+      "question": "For every patient, what is the total amount of their Failed bills? Show the patient ID and total, with zero for patients with none.",
+      "reference_sql": "SELECT p.patient_id, COALESCE(SUM(b.amount), 0) FROM patients p LEFT JOIN billing b ON b.patient_id = p.patient_id AND b.payment_status = 'Failed' GROUP BY p.patient_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 50,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:150",
+        "question": "What is every patient's total amount of Paid bills, showing zero for patients with no Paid bills?",
+        "cosine": 0.8698
+      }
+    },
+    {
+      "id": "t115",
+      "split": "test-v2",
+      "category": "left_join",
+      "difficulty": "hard",
+      "question": "For every doctor, how many appointments did they have in October 2023? Show the doctor ID and count, including doctors with zero.",
+      "reference_sql": "SELECT d.doctor_id, COUNT(a.appointment_id) FROM doctors d LEFT JOIN appointments a ON a.doctor_id = d.doctor_id AND a.appointment_date >= '2023-10-01' AND a.appointment_date < '2023-11-01' GROUP BY d.doctor_id",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 10,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:147",
+        "question": "How many Completed appointments does every doctor have, including doctors with zero?",
+        "cosine": 0.8418
+      }
+    },
+    {
+      "id": "t116",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "extra",
+      "question": "For each hospital branch, show the number of Completed, Cancelled, No-show and Scheduled appointments in separate columns.",
+      "reference_sql": "SELECT d.hospital_branch, COUNT(CASE WHEN a.status = 'Completed' THEN 1 END), COUNT(CASE WHEN a.status = 'Cancelled' THEN 1 END), COUNT(CASE WHEN a.status = 'No-show' THEN 1 END), COUNT(CASE WHEN a.status = 'Scheduled' THEN 1 END) FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id GROUP BY d.hospital_branch",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 5,
+      "nearest_kb_example": {
+        "id": "example:191",
+        "question": "For every doctor, show total appointments and separate counts for Completed, Cancelled, Scheduled and No-show.",
+        "cosine": 0.8431
+      }
+    },
+    {
+      "id": "t117",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "extra",
+      "question": "For each treatment type, what percentage of its total billed amount is in Pending bills, rounded to one decimal place?",
+      "reference_sql": "SELECT t.treatment_type, ROUND(100 * SUM(CASE WHEN b.payment_status = 'Pending' THEN b.amount ELSE 0 END) / SUM(b.amount), 1) FROM billing b JOIN treatments t ON b.treatment_id = t.treatment_id GROUP BY t.treatment_type",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 5,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:131",
+        "question": "What is the total billed amount for each treatment type with bills?",
+        "cosine": 0.787
+      }
+    },
+    {
+      "id": "t118",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "hard",
+      "question": "For each specialization, how many appointments were Emergencies and how many had another reason? Show both counts in separate columns.",
+      "reference_sql": "SELECT d.specialization, COUNT(CASE WHEN a.reason_for_visit = 'Emergency' THEN 1 END), COUNT(CASE WHEN a.reason_for_visit <> 'Emergency' THEN 1 END) FROM appointments a JOIN doctors d ON a.doctor_id = d.doctor_id GROUP BY d.specialization",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:129",
+        "question": "How many Emergency appointments of any status are associated with each specialization?",
+        "cosine": 0.8061
+      }
+    },
+    {
+      "id": "t119",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "hard",
+      "question": "How many treatments fall into each cost band: Low (under 1,500), Medium (1,500 up to but not including 3,500) and High (3,500 or more)?",
+      "reference_sql": "SELECT CASE WHEN cost < 1500 THEN 'Low' WHEN cost < 3500 THEN 'Medium' ELSE 'High' END AS band, COUNT(*) FROM treatments GROUP BY band",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:75",
+        "question": "How many treatments cost under 1,000, from 1,000 up to but not including 3,000, or at least 3,000?",
+        "cosine": 0.8286
+      }
+    },
+    {
+      "id": "t120",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "extra",
+      "question": "For each gender of billed patients, show the average amount of Paid bills and the average amount of Failed bills in separate columns.",
+      "reference_sql": "SELECT p.gender, AVG(CASE WHEN b.payment_status = 'Paid' THEN b.amount END), AVG(CASE WHEN b.payment_status = 'Failed' THEN b.amount END) FROM billing b JOIN patients p ON b.patient_id = p.patient_id GROUP BY p.gender",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 2,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:125",
+        "question": "How many bills and what total amount belong to billed patients of each gender?",
+        "cosine": 0.8083
+      }
+    },
+    {
+      "id": "t121",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "hard",
+      "question": "For each hospital branch, how many doctors have more than 20 years of experience?",
+      "reference_sql": "SELECT hospital_branch, COUNT(CASE WHEN years_experience > 20 THEN 1 END) FROM doctors GROUP BY hospital_branch",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:39",
+        "question": "How many doctors have under 10 years, 10 to 19 years, or at least 20 years of experience?",
+        "cosine": 0.8371
+      }
+    },
+    {
+      "id": "t122",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "extra",
+      "question": "For each month of 2023, show the number of Completed appointments and the number of Cancelled appointments in separate columns, in month order. Show months as YYYY-MM.",
+      "reference_sql": "SELECT DATE_FORMAT(appointment_date, '%Y-%m') AS m, COUNT(CASE WHEN status = 'Completed' THEN 1 END), COUNT(CASE WHEN status = 'Cancelled' THEN 1 END) FROM appointments WHERE appointment_date >= '2023-01-01' AND appointment_date < '2024-01-01' GROUP BY m ORDER BY m",
+      "order_matters": true,
+      "expected_kind": "sql",
+      "reference_rows": 12,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:172",
+        "question": "How many appointments are recorded in each month from November 2022 through February 2023? Omit months with no appointments.",
+        "cosine": 0.8017
+      }
+    },
+    {
+      "id": "t123",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "extra",
+      "question": "Which doctors have a No-show rate above 30% of their appointments? Show their doctor IDs.",
+      "reference_sql": "SELECT doctor_id FROM appointments GROUP BY doctor_id HAVING SUM(status = 'No-show') / COUNT(*) > 0.3",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 1,
+      "nearest_kb_example": {
+        "id": "example:191",
+        "question": "For every doctor, show total appointments and separate counts for Completed, Cancelled, Scheduled and No-show.",
+        "cosine": 0.7451
+      }
+    },
+    {
+      "id": "t124",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "extra",
+      "question": "For each insurance provider of billed patients, show the total of Paid bills and the total of unpaid (Pending or Failed) bills in separate columns.",
+      "reference_sql": "SELECT p.insurance_provider, SUM(CASE WHEN b.payment_status = 'Paid' THEN b.amount ELSE 0 END), SUM(CASE WHEN b.payment_status IN ('Pending', 'Failed') THEN b.amount ELSE 0 END) FROM billing b JOIN patients p ON b.patient_id = p.patient_id GROUP BY p.insurance_provider",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 4,
+      "reference_columns": 3,
+      "nearest_kb_example": {
+        "id": "example:110",
+        "question": "Which billed patients have both a Pending bill and a Failed bill?",
+        "cosine": 0.8258
+      }
+    },
+    {
+      "id": "t125",
+      "split": "test-v2",
+      "category": "conditional",
+      "difficulty": "extra",
+      "question": "How many appointments belong to patients in each age group, using completed years on 1 January 2024? Label the groups 'under 40', '40-59' and '60+'.",
+      "reference_sql": "SELECT CASE WHEN TIMESTAMPDIFF(YEAR, p.date_of_birth, '2024-01-01') < 40 THEN 'under 40' WHEN TIMESTAMPDIFF(YEAR, p.date_of_birth, '2024-01-01') < 60 THEN '40-59' ELSE '60+' END AS age_group, COUNT(*) FROM appointments a JOIN patients p ON a.patient_id = p.patient_id GROUP BY age_group",
+      "order_matters": false,
+      "expected_kind": "sql",
+      "reference_rows": 3,
+      "reference_columns": 2,
+      "nearest_kb_example": {
+        "id": "example:184",
+        "question": "How many appointments involved patients aged at least 60 at the appointment date, grouped by specialization?",
+        "cosine": 0.8581
+      }
+    },
+    {
+      "id": "u101",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "What diagnoses were recorded for patient P003?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u102",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "Which room was appointment A010 held in?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u103",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "What was the hospital's profit in 2023?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u104",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "Which medications were prescribed to patient P010?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u105",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "On what date was bill B005 paid?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u106",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "What were the results of the MRI scans?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u107",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "How many nurses work at Central Hospital?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u108",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "What was the average duration of appointments in minutes?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u109",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "Which insurance claims were rejected by the insurer?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    },
+    {
+      "id": "u110",
+      "split": "test-v2",
+      "category": "unanswerable",
+      "difficulty": "n/a",
+      "question": "What currency are the bill amounts in, converted to US dollars?",
+      "reference_sql": null,
+      "order_matters": false,
+      "expected_kind": "abstain"
+    }
+  ]
+}

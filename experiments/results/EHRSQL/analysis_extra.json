@@ -1,0 +1,75 @@
+{
+ "date_share_27b_schema_only_wrong": 0.5486950986632718,
+ "executable_share_27b_schema_only_wrong": 0.9083386378103119,
+ "n_wrong_27b_schema_only": 1571,
+ "configs": {
+  "Gemma4-12b@fp8|schema_plus_examples": {
+   "unfinished": 0.015424164524421594,
+   "unstable": 0.011996572407883462
+  },
+  "Gemma4-E2B@fp8|schema_plus_examples": {
+   "unfinished": 0.016566695229934304,
+   "unstable": 0.08911739502999143
+  },
+  "Gemma4-E4B@fp8|schema_plus_examples": {
+   "unfinished": 0.00485575549842902,
+   "unstable": 0.037703513281919454
+  },
+  "Qwen2.5-Coder-1.5B@fp8|schema_plus_examples": {
+   "unfinished": 0.013139103113396172,
+   "unstable": 0.0676949443016281
+  },
+  "Qwen2.5-Coder-14B@fp8|schema_plus_examples": {
+   "unfinished": 0.007712082262210797,
+   "unstable": 0.011139674378748929
+  },
+  "Qwen2.5-Coder-3B@fp8|schema_plus_examples": {
+   "unfinished": 0.010854041702370752,
+   "unstable": 0.027420736932305057
+  },
+  "Qwen2.5-Coder-7B@fp8|schema_plus_examples": {
+   "unfinished": 0.00856898029134533,
+   "unstable": 0.017994858611825194
+  },
+  "Qwen3.5-0.8B@fp8|schema_only": {
+   "unfinished": 0.38588974578691804,
+   "unstable": 0.055698371893744644
+  },
+  "Qwen3.5-0.8B@fp8|schema_plus_examples": {
+   "unfinished": 0.048271922307912024,
+   "unstable": 0.0805484147386461
+  },
+  "Qwen3.5-27B@fp8|schema_only": {
+   "unfinished": 0.0011425307055127106,
+   "unstable": 0.023993144815766924
+  },
+  "Qwen3.5-27B@fp8|schema_plus_examples": {
+   "unfinished": 0.008283347614967152,
+   "unstable": 0.011996572407883462
+  },
+  "Qwen3.5-2B@fp8|schema_only": {
+   "unfinished": 0.1416738074835761,
+   "unstable": 0.0702656383890317
+  },
+  "Qwen3.5-2B@fp8|schema_plus_examples": {
+   "unfinished": 0.048271922307912024,
+   "unstable": 0.11225364181662383
+  },
+  "Qwen3.5-4B@fp8|schema_only": {
+   "unfinished": 0.021708083404741504,
+   "unstable": 0.03427592116538132
+  },
+  "Qwen3.5-4B@fp8|schema_plus_examples": {
+   "unfinished": 0.008283347614967152,
+   "unstable": 0.029991431019708654
+  },
+  "Qwen3.5-9B@fp8|schema_only": {
+   "unfinished": 0.0011425307055127106,
+   "unstable": 0.011139674378748929
+  },
+  "Qwen3.5-9B@fp8|schema_plus_examples": {
+   "unfinished": 0.00856898029134533,
+   "unstable": 0.021422450728363324
+  }
+ }
+}

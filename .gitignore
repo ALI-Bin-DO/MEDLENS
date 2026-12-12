@@ -69,3 +69,11 @@ evaluation/results/*.json
 
 # Local copies of setup scripts with real passwords (see docs/team_setup.md)
 *.local.sql
+
+# Experiment indexes, one per embedding model (rebuilt by experiments/common.py)
+storage/qdrant_exp/
+experiments/results/**/*.tmp
+experiments/results/_run1_*/
+experiments/results/_ollama_preliminary/
+experiments/results/latency/
+paper/
